@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Automatic landscape detection</title>
+  <desc id="desc">A wide Markdown table is parsed into tokens; the core rule wraps the table and its heading in a landscape div; WeasyPrint prints that block on a landscape page and returns to portrait afterwards.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <!-- SVG 1.1 primitives only: renders in every viewer -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5"/>
+      <feOffset dy="1.5"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "DejaVu Sans", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+      .head { font-size: 13px; font-weight: 700; letter-spacing: 1.6px; fill: #718096; }
+      .code { font-size: 13px; fill: #2d3748; }
+      .tok { font-size: 12.5px; fill: #2d3748; }
+      .pill { fill: #edf2f7; }
+      .added { fill: #c6f6d5; stroke: #38a169; stroke-width: 1.2; }
+      .flow { stroke: #4a5568; stroke-width: 1.6; fill: none; }
+      .line { stroke: #cbd5e0; stroke-width: 3; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="999" height="419" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- ══ 1. Markdown ══ -->
+  <text x="32" y="44" class="sans head">1 · MARKDOWN</text>
+  <rect x="32" y="60" width="276" height="300" rx="12" fill="#f7fafc" stroke="#e2e8f0"/>
+  <g class="mono code">
+    <text x="50" y="94"><tspan fill="#2b6cb0" font-weight="700">## Results</tspan></text>
+    <text x="50" y="130">| a | b | c | d | e | f |</text>
+    <text x="50" y="152" fill="#a0aec0">|---|---|---|---|---|---|</text>
+    <text x="50" y="174">| 1 | 2 | 3 | 4 | 5 | 6 |</text>
+    <text x="50" y="196">| … | … | … | … | … | … |</text>
+    <text x="50" y="240"><tspan fill="#2b6cb0" font-weight="700">## Next section</tspan></text>
+    <text x="50" y="266">Regular text…</text>
+  </g>
+  <rect x="44" y="296" width="252" height="48" rx="8" fill="#fffaf0" stroke="#fbd38d"/>
+  <text x="58" y="316" class="sans" font-size="12.5" fill="#7b341e">wide = ≥ 6 columns</text>
+  <text x="58" y="334" class="sans" font-size="12.5" fill="#7b341e">or ≥ 85 header characters</text>
+
+  <path d="M314,210 H350" class="flow" marker-end="url(#arrow)"/>
+  <text x="332" y="200" text-anchor="middle" class="sans" font-size="11.5" fill="#718096">parse</text>
+
+  <!-- ══ 2. Token stream ══ -->
+  <text x="356" y="44" class="sans head">2 · TOKEN STREAM</text>
+  <g class="mono tok">
+    <rect x="356" y="60" width="300" height="28" rx="6" class="added"/>
+    <text x="368" y="79" font-weight="700" fill="#22543d">html_block &lt;div class="landscape"&gt;</text>
+
+    <rect x="356" y="94" width="300" height="26" rx="6" class="pill"/>
+    <text x="368" y="112">heading_open h2 · "Results"</text>
+
+    <rect x="356" y="126" width="300" height="26" rx="6" class="pill"/>
+    <text x="368" y="144">table_open</text>
+
+    <rect x="356" y="158" width="300" height="26" rx="6" class="pill"/>
+    <text x="368" y="176">th × 6 · tr · td …</text>
+
+    <rect x="356" y="190" width="300" height="26" rx="6" class="pill"/>
+    <text x="368" y="208">table_close</text>
+
+    <rect x="356" y="222" width="300" height="28" rx="6" class="added"/>
+    <text x="368" y="241" font-weight="700" fill="#22543d">html_block &lt;/div&gt;</text>
+
+    <rect x="356" y="256" width="300" height="26" rx="6" class="pill"/>
+    <text x="368" y="274">heading_open h2 · "Next…"</text>
+  </g>
+  <rect x="356" y="296" width="300" height="64" rx="8" fill="#f0fff4" stroke="#9ae6b4"/>
+  <text x="370" y="317" class="sans" font-size="12.5" fill="#22543d">Core rule <tspan class="mono" font-weight="700">wrap_wide_tables()</tspan></text>
+  <text x="370" y="335" class="sans" font-size="12.5" fill="#22543d">inserts the wrapper and pulls in the</text>
+  <text x="370" y="352" class="sans" font-size="12.5" fill="#22543d">heading so it is never orphaned.</text>
+
+  <path d="M662,210 H698" class="flow" marker-end="url(#arrow)"/>
+  <text x="680" y="200" text-anchor="middle" class="sans" font-size="11.5" fill="#718096">typeset</text>
+
+  <!-- ══ 3. PDF pages ══ -->
+  <text x="704" y="44" class="sans head">3 · PDF PAGES</text>
+
+  <!-- Page 1: portrait -->
+  <g filter="url(#shadow)">
+    <rect x="708" y="96" width="70" height="99" rx="3" fill="#ffffff" stroke="#cbd5e0"/>
+  </g>
+  <line x1="716" y1="110" x2="760" y2="110" stroke="#2b6cb0" stroke-width="4" stroke-linecap="round"/>
+  <line x1="716" y1="124" x2="770" y2="124" class="line"/>
+  <line x1="716" y1="134" x2="766" y2="134" class="line"/>
+  <line x1="716" y1="144" x2="770" y2="144" class="line"/>
+  <line x1="716" y1="154" x2="750" y2="154" class="line"/>
+  <text x="743" y="216" text-anchor="middle" class="sans" font-size="12" fill="#4a5568">Portrait</text>
+
+  <!-- Page 2: landscape -->
+  <g filter="url(#shadow)">
+    <rect x="792" y="110" width="99" height="70" rx="3" fill="#ffffff" stroke="#38a169" stroke-width="2"/>
+  </g>
+  <line x1="800" y1="122" x2="836" y2="122" stroke="#2b6cb0" stroke-width="4" stroke-linecap="round"/>
+  <rect x="800" y="130" width="83" height="8" fill="#2b6cb0"/>
+  <line x1="800" y1="146" x2="883" y2="146" class="line"/>
+  <line x1="800" y1="156" x2="883" y2="156" class="line"/>
+  <line x1="800" y1="166" x2="883" y2="166" class="line"/>
+  <text x="841" y="216" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#22543d">Landscape</text>
+
+  <!-- Page 3: portrait -->
+  <g filter="url(#shadow)">
+    <rect x="905" y="96" width="70" height="99" rx="3" fill="#ffffff" stroke="#cbd5e0"/>
+  </g>
+  <line x1="913" y1="110" x2="955" y2="110" stroke="#2b6cb0" stroke-width="4" stroke-linecap="round"/>
+  <line x1="913" y1="124" x2="967" y2="124" class="line"/>
+  <line x1="913" y1="134" x2="960" y2="134" class="line"/>
+  <text x="940" y="216" text-anchor="middle" class="sans" font-size="12" fill="#4a5568">Portrait</text>
+
+  <rect x="704" y="296" width="272" height="64" rx="8" fill="#ebf8ff" stroke="#90cdf4"/>
+  <text x="718" y="317" class="sans" font-size="12.5" fill="#2c5282">CSS named page <tspan class="mono" font-weight="700">@page landscape</tspan></text>
+  <text x="718" y="335" class="sans" font-size="12.5" fill="#2c5282">plus a forced break, so the document</text>
+  <text x="718" y="352" class="sans" font-size="12.5" fill="#2c5282">returns to portrait afterwards.</text>
+
+  <!-- Footer note -->
+  <text x="500" y="394" text-anchor="middle" class="sans" font-size="12.5" fill="#718096">Force any block onto a landscape page manually with a <tspan class="mono" fill="#2d3748">:::landscape</tspan> container.</text>
+</svg>

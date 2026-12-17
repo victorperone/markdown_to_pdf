@@ -1,0 +1,258 @@
+/*
+ * Default stylesheet for markdown-to-pdf.
+ *
+ * Pass `--css my.css` to the `md2pdf convert` command to add rules on
+ * top of this file (later rules win, so you only need to override what
+ * you want to change).
+ */
+
+/* ── Page setup ────────────────────────────────────────────────────── */
+
+@page {
+    size: A4 portrait;
+    margin: 2cm;
+
+    @bottom-center {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "DejaVu Sans", "Liberation Sans", "Noto Sans", Arial,
+            sans-serif;
+        font-size: 7pt;
+        color: #718096;
+    }
+}
+
+/* Named page used by wide tables and `:::landscape` containers. */
+@page landscape {
+    size: A4 landscape;
+    margin: 1.5cm 2cm;
+}
+
+.landscape,
+.paisagem {
+    page: landscape;
+}
+
+/*
+ * WeasyPrint keeps using the landscape page for whatever follows the
+ * block. Force a break so the rest of the document returns to the
+ * default (portrait) page. Consecutive landscape blocks still share a
+ * page.
+ */
+.landscape + :not(.landscape),
+.paisagem + :not(.paisagem) {
+    break-before: page;
+}
+
+/* ── Base typography ───────────────────────────────────────────────── */
+
+body {
+    font-family: "DejaVu Sans", "Liberation Sans", "Noto Sans", Arial,
+        sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.55;
+    color: #1a202c;
+}
+
+h1 {
+    font-size: 17pt;
+    color: #1a365d;
+    border-bottom: 2.5px solid #2b6cb0;
+    padding-bottom: 0.3em;
+    margin: 0 0 0.6em;
+}
+
+h2 {
+    font-size: 12pt;
+    color: #2b6cb0;
+    border-bottom: 1px solid #bee3f8;
+    padding-bottom: 0.15em;
+    margin: 1.4em 0 0.4em;
+}
+
+h3 {
+    font-size: 10.5pt;
+    color: #2c5282;
+    margin: 1.1em 0 0.3em;
+}
+
+h4,
+h5,
+h6 {
+    font-size: 9.5pt;
+    color: #2d3748;
+    margin: 0.9em 0 0.3em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    break-after: avoid;
+}
+
+p {
+    margin: 0.4em 0;
+}
+
+strong {
+    color: #1a365d;
+}
+
+em {
+    color: #4a5568;
+}
+
+a {
+    color: #2b6cb0;
+    text-decoration: none;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 1em 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ── Blockquotes (notes / warnings) ────────────────────────────────── */
+
+blockquote {
+    border-left: 4px solid #2b6cb0;
+    margin: 0.8em 0;
+    padding: 0.4em 0.9em;
+    background: #ebf8ff;
+    color: #2c5282;
+    font-size: 8.5pt;
+}
+
+blockquote p {
+    margin: 0.2em 0;
+}
+
+/* ── Tables ────────────────────────────────────────────────────────── */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.5pt;
+    margin: 0.7em 0 1em;
+}
+
+thead {
+    /* Repeat the header row on every page the table spans. */
+    display: table-header-group;
+    background-color: #2b6cb0;
+    color: #ffffff;
+}
+
+tr {
+    break-inside: avoid;
+}
+
+th {
+    padding: 4px 7px;
+    text-align: left;
+    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+td {
+    padding: 3px 7px;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-wrap: break-word;
+}
+
+tr:nth-child(even) td {
+    background-color: #f7fafc;
+}
+
+/* ── Code ──────────────────────────────────────────────────────────── */
+
+code {
+    font-family: "DejaVu Sans Mono", "Liberation Mono", "Noto Sans Mono",
+        "Courier New", monospace;
+    font-size: 8pt;
+    background: #f7fafc;
+    color: #2d3748;
+    padding: 1px 4px;
+    border-radius: 3px;
+    border: 1px solid #e2e8f0;
+}
+
+pre {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 0.7em 0.9em;
+    font-size: 7.5pt;
+    break-inside: avoid;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+}
+
+/* ── Lists ─────────────────────────────────────────────────────────── */
+
+ul,
+ol {
+    margin: 0.4em 0;
+    padding-left: 1.6em;
+}
+
+li {
+    margin: 0.15em 0;
+}
+
+/* Task lists: the bullet is replaced by a ballot box glyph. */
+li.task-list-item {
+    list-style: none;
+    margin-left: -1.2em;
+}
+
+.task-box {
+    display: inline-block;
+    width: 1.2em;
+    color: #2b6cb0;
+}
+
+/* Definition lists */
+dl {
+    margin: 0.6em 0;
+}
+
+dt {
+    font-weight: 600;
+    color: #1a365d;
+}
+
+dd {
+    margin: 0.1em 0 0.5em 1.6em;
+}
+
+/* ── Footnotes ─────────────────────────────────────────────────────── */
+
+.footnotes-sep {
+    margin-top: 2em;
+}
+
+.footnotes {
+    font-size: 8pt;
+    color: #4a5568;
+}
+
+.footnote-ref a,
+.footnote-backref {
+    text-decoration: none;
+}

@@ -1,0 +1,56 @@
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! **Please do not paste confidential
+        document content**: a minimal Markdown snippet that reproduces the
+        problem is enough.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The exact command you ran and its console output.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal Markdown that reproduces it
+      render: markdown
+
+  - type: input
+    id: version
+    attributes:
+      label: md2pdf version
+      placeholder: output of `md2pdf --version`
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Native Linux
+        - WSL2
+        - Docker
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and distribution
+      placeholder: Python 3.12 on Ubuntu 24.04

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="569" viewBox="0 0 680 569" role="img" aria-labelledby="title">
+  <title id="title">Terminal session: md2pdf convert followed by md2pdf compare</title>
+  <style>
+    .term { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 14px; white-space: pre; }
+  </style>
+  <rect width="680" height="569" rx="12" fill="#0d1117"/>
+  <path d="M0,12 a12,12 0 0 1 12,-12 H668 a12,12 0 0 1 12,12 V40 H0 Z" fill="#161b22"/>
+  <line x1="0" y1="40" x2="680" y2="40" stroke="#30363d"/>
+  <circle cx="22" cy="20" r="6" fill="#ff5f57"/>
+  <circle cx="42" cy="20" r="6" fill="#febc2e"/>
+  <circle cx="62" cy="20" r="6" fill="#28c840"/>
+  <text x="340.0" y="25" text-anchor="middle" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8b949e">bash — ~/markdown_to_pdf</text>
+  <g class="term" xml:space="preserve">
+    <text x="28" y="76"><tspan fill="#7ee787" font-weight="700">$ </tspan><tspan fill="#e6edf3" font-weight="700">md2pdf convert</tspan></text>
+    <text x="28" y="97"><tspan fill="#8b949e">Input            : ~/markdown_to_pdf/input</tspan></text>
+    <text x="28" y="118"><tspan fill="#8b949e">Output           : ~/markdown_to_pdf/output</tspan></text>
+    <text x="28" y="139"><tspan fill="#8b949e">Markdown files   : 4</tspan></text>
+    <text x="28" y="181"><tspan fill="#8b949e" font-weight="700">  SKIP  </tspan><tspan fill="#8b949e">meeting-notes.pdf (up to date)</tspan></text>
+    <text x="28" y="202"><tspan fill="#7ee787" font-weight="700">  OK    </tspan><tspan fill="#e6edf3">legacy-report.pdf (0.01 MB) </tspan><tspan fill="#e3b341">[read as CP1252]</tspan></text>
+    <text x="28" y="223"><tspan fill="#7ee787" font-weight="700">  OK    </tspan><tspan fill="#e6edf3">ocr-benchmark.pdf (0.02 MB)</tspan></text>
+    <text x="28" y="244"><tspan fill="#7ee787" font-weight="700">  OK    </tspan><tspan fill="#e6edf3">showcase.pdf (0.05 MB)</tspan></text>
+    <text x="28" y="286"><tspan fill="#79c0ff" font-weight="700">CONVERSION FINISHED</tspan></text>
+    <text x="28" y="307"><tspan fill="#e6edf3">  Converted : 3   Skipped : 1   Failed : 0   Elapsed : 1.3 s</tspan></text>
+    <text x="28" y="349"><tspan fill="#7ee787" font-weight="700">$ </tspan><tspan fill="#e6edf3" font-weight="700">md2pdf compare</tspan></text>
+    <text x="28" y="370"><tspan fill="#e6edf3" font-weight="700">File              Lines  Words  Coverage  Encoding  Tables  Status</tspan></text>
+    <text x="28" y="391"><tspan fill="#8b949e">------------------------------------------------------------------</tspan></text>
+    <text x="28" y="412"><tspan fill="#e6edf3">legacy-report.md   1.00   1.00      1.00         0    none  </tspan><tspan fill="#7ee787" font-weight="700">OK</tspan></text>
+    <text x="28" y="433"><tspan fill="#e6edf3">meeting-notes.md   1.00   1.00      1.00         0     1/1  </tspan><tspan fill="#7ee787" font-weight="700">OK</tspan></text>
+    <text x="28" y="454"><tspan fill="#e6edf3">ocr-benchmark.md   1.00   1.00      1.00         0     2/2  </tspan><tspan fill="#7ee787" font-weight="700">OK</tspan></text>
+    <text x="28" y="475"><tspan fill="#e6edf3">showcase.md        0.86   0.97      1.00         0     2/2  </tspan><tspan fill="#7ee787" font-weight="700">OK</tspan></text>
+    <text x="28" y="517"><tspan fill="#7ee787" font-weight="700">No anomalies detected.</tspan></text>
+    <text x="28" y="538"><tspan fill="#7ee787" font-weight="700">$ </tspan><tspan fill="#e6edf3">█</tspan></text>
+  </g>
+</svg>

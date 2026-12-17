@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/victorperone/markdown_to_pdf/security/advisories/new
+    about: Please report security issues privately.

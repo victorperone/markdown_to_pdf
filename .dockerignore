@@ -1,0 +1,23 @@
+# Keep the build context small and free of local or private files.
+.git
+.github
+.venv
+venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+build
+dist
+*.egg-info
+
+# User documents are mounted at run time, never baked into the image.
+input
+output
+
+docs
+assets
+*.tar.gz

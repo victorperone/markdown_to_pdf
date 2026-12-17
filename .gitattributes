@@ -1,0 +1,8 @@
+# Normalise line endings to LF, also when the repository is cloned with
+# Git for Windows and used from WSL2.
+* text=auto eol=lf
+
+# Binary assets
+*.pdf binary
+*.png binary
+*.jpg binary

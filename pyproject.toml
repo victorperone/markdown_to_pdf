@@ -1,0 +1,148 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "markdown-to-pdf"
+dynamic = ["version"]
+description = "Batch Markdown to PDF converter with automatic landscape tables and privacy-preserving quality checks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Victor Perone" }]
+keywords = ["markdown", "pdf", "weasyprint", "converter", "cli", "wsl2"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Markup :: Markdown",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+dependencies = [
+    "markdown-it-py>=3.0",
+    "mdit-py-plugins>=0.4",
+    "pygments>=2.15",
+    "weasyprint>=61",
+]
+
+[project.optional-dependencies]
+# Quality-assurance tools (`md2pdf verify` / `md2pdf compare`).
+# PyMuPDF is AGPL-licensed, so it is kept optional.
+qa = ["pymupdf>=1.24"]
+dev = [
+    "markdown-to-pdf[qa]",
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "types-Pygments",
+]
+
+[project.scripts]
+md2pdf = "markdown_to_pdf.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/victorperone/markdown_to_pdf"
+Repository = "https://github.com/victorperone/markdown_to_pdf"
+Issues = "https://github.com/victorperone/markdown_to_pdf/issues"
+Changelog = "https://github.com/victorperone/markdown_to_pdf/blob/main/CHANGELOG.md"
+
+# ── setuptools ────────────────────────────────────────────────────────────────
+
+[tool.setuptools.dynamic]
+version = { attr = "markdown_to_pdf.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+markdown_to_pdf = ["py.typed", "styles/*.css"]
+
+# ── pytest ────────────────────────────────────────────────────────────────────
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+markers = [
+    "integration: renders real PDFs (requires WeasyPrint system libraries)",
+]
+filterwarnings = [
+    # Emitted by WeasyPrint on distributions without libharfbuzz-subset
+    # (e.g. Ubuntu 20.04); unrelated to this project.
+    "ignore:HarfBuzz-Subset will be required:DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["markdown_to_pdf"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_also = [
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+
+# ── Ruff (PEP 8 linting + import sorting + formatting) ───────────────────────
+
+[tool.ruff]
+line-length = 79          # PEP 8: maximum line length
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors (PEP 8)
+    "W",    # pycodestyle warnings (PEP 8)
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "D",    # pydocstyle (PEP 257)
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "PTH",  # flake8-use-pathlib
+    "RUF",  # ruff-specific rules
+]
+ignore = [
+    "D105",  # magic methods do not need docstrings
+    "D107",  # __init__ is documented on the class
+]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72      # PEP 8: docstrings and comments
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D100", "D101", "D102", "D103", "D104"]
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
+
+# ── mypy ──────────────────────────────────────────────────────────────────────
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+pretty = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["weasyprint", "weasyprint.*", "pymupdf", "pymupdf.*"]
+ignore_missing_imports = true
